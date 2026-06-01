@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPU NEST – Business Studies Complete Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+ 
+  :root {
+    --navy: #1a2340;
+    --navy-light: #243058;
+    --gold: #c9952a;
+    --gold-light: #f0c96e;
+    --cream: #fdf8f0;
+    --cream-dark: #f4ede0;
+    --text: #2c2c2c;
+    --text-muted: #5a5a5a;
+    --border: #e0d5c5;
+    --success: #2e7d5e;
+    --info: #1a5a8a;
+    --warn: #8a5a1a;
+    --red: #8a1a1a;
+    --sidebar-w: 270px;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); font-size: 15px; line-height: 1.75; }
+ 
+  /* SIDEBAR */
+  #sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--navy); overflow-y: auto; z-index: 100;
+    border-right: 3px solid var(--gold);
+    display: flex; flex-direction: column;
+  }
+  #sidebar-header {
+    padding: 20px 18px 14px; background: var(--navy-light);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  #sidebar-header .logo { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--gold-light); line-height: 1.2; }
+  #sidebar-header .subtitle { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.8px; text-transform: uppercase; }
+  #sidebar nav { padding: 10px 0; flex: 1; }
+  #sidebar nav a {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 18px; color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; border-left: 3px solid transparent;
+    transition: all 0.15s; line-height: 1.3;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    color: var(--gold-light); border-left-color: var(--gold);
+    background: rgba(255,255,255,0.06);
+  }
+  #sidebar nav a .num {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 600;
+  }
+  #sidebar nav a.active .num { background: var(--gold); color: var(--navy); }
+  #sidebar-footer { padding: 14px 18px; font-size: 11px; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.08); }
+ 
+  /* MAIN */
+  #main { margin-left: var(--sidebar-w); min-height: 100vh; padding: 0 0 80px; }
+  #hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 50px 60px; border-bottom: 3px solid var(--gold);
+    position: relative; overflow: hidden;
+  }
+  #hero::after {
+    content: "BST"; position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif; font-size: 160px; color: rgba(255,255,255,0.04);
+    pointer-events: none; line-height: 1;
+  }
+  #hero h1 { font-family: 'Playfair Display', serif; font-size: 32px; color: #fff; line-height: 1.2; }
+  #hero p { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 8px; }
+  #hero .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  #hero .tag { padding: 4px 12px; background: rgba(201,149,42,0.2); border: 1px solid var(--gold); border-radius: 20px; font-size: 12px; color: var(--gold-light); }
+ 
+  .section { padding: 48px 60px 20px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .sec-title {
+    font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy);
+    border-left: 4px solid var(--gold); padding-left: 16px; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .sec-title .badge {
+    font-family: 'Source Sans 3', sans-serif; font-size: 12px;
+    background: var(--navy); color: var(--gold-light); padding: 3px 10px; border-radius: 20px;
+  }
+  .sec-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; padding-left: 20px; }
+ 
+  h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy-light); margin: 28px 0 10px; }
+  h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin: 20px 0 8px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  strong { font-weight: 600; color: var(--navy); }
+  em { font-style: italic; color: var(--text-muted); }
+ 
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; border-top: 3px solid var(--gold);
+  }
+  .card h4 { margin-top: 0; font-size: 14px; color: var(--navy); }
+  .card p { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .card.navy { border-top-color: var(--navy); }
+  .card.green { border-top-color: var(--success); }
+  .card.red { border-top-color: var(--red); }
+  .card.info { border-top-color: var(--info); }
+ 
+  /* BOXES */
+  .box {
+    padding: 16px 20px; border-radius: 8px; margin: 18px 0; border-left: 4px solid;
+  }
+  .box.info { background: #e8f1f8; border-color: var(--info); }
+  .box.warn { background: #fdf2e0; border-color: var(--gold); }
+  .box.success { background: #e4f5ee; border-color: var(--success); }
+  .box.danger { background: #fce8e8; border-color: var(--red); }
+  .box .box-title { font-weight: 600; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .box.info .box-title { color: var(--info); }
+  .box.warn .box-title { color: var(--warn); }
+  .box.success .box-title { color: var(--success); }
+  .box.danger .box-title { color: var(--red); }
+  .box p, .box ul, .box ol { font-size: 14px; margin-bottom: 4px; }
+ 
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead { background: var(--navy); color: #fff; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 500; }
+  tbody tr:nth-child(even) { background: var(--cream-dark); }
+  tbody tr:nth-child(odd) { background: #fff; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td strong { color: var(--navy); }
+ 
+  /* Q&A */
+  .qa-section { background: var(--cream-dark); border-radius: 10px; padding: 24px; margin: 30px 0; }
+  .qa-section h3 { margin-top: 0; font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
+  .q-item { margin-bottom: 20px; }
+  .q-label {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px;
+    border-radius: 20px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
+  }
+  .q-label.mcq { background: #dce8f5; color: var(--info); }
+  .q-label.short { background: #e4f5ee; color: var(--success); }
+  .q-label.long { background: #fdf2e0; color: var(--warn); }
+  .q-label.pyq { background: #f0e4f5; color: #5a1a8a; }
+  .q-text { font-weight: 500; margin-bottom: 6px; color: var(--navy); font-size: 14.5px; }
+  .q-ans { font-size: 13.5px; color: var(--text-muted); }
+  .q-ans strong { color: var(--navy); }
+ 
+  /* PRINCIPLE CARDS */
+  .principle { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+  .principle .pnum {
+    min-width: 32px; height: 32px; background: var(--navy); color: var(--gold-light);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .principle .pcontent h4 { margin-top: 2px; margin-bottom: 4px; font-size: 14px; }
+  .principle .pcontent p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+ 
+  /* THEORY BOXES */
+  .theory-box {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 14px 0;
+  }
+  .theory-head { background: var(--navy-light); color: #fff; padding: 10px 16px; font-weight: 600; font-size: 14px; }
+  .theory-body { padding: 14px 16px; font-size: 13.5px; background: #fff; }
+  .theory-body ul { margin-bottom: 0; }
+ 
+  /* STEPS */
+  .steps { counter-reset: step; margin: 16px 0; }
+  .step { display: flex; gap: 14px; margin-bottom: 16px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    min-width: 30px; height: 30px; background: var(--gold); color: var(--navy);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .step-content h4 { margin-top: 4px; margin-bottom: 4px; }
+  .step-content p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+ 
+  /* TAGS */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+  .tag-pill {
+    padding: 4px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 500;
+    background: var(--cream-dark); border: 1px solid var(--border); color: var(--navy);
+  }
+ 
+  /* COMPARISON */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .compare-col { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .compare-col .col-head { background: var(--navy); color: #fff; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+  .compare-col .col-body { padding: 12px 14px; font-size: 13.5px; background: #fff; }
+  .compare-col ul { margin-bottom: 0; }
+ 
+  .highlight { background: var(--gold-light); padding: 1px 5px; border-radius: 3px; color: var(--navy); font-weight: 600; }
+ 
+  @media (max-width: 900px) {
+    :root { --sidebar-w: 0px; }
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    .section { padding: 32px 24px 16px; }
+    #hero { padding: 32px 24px; }
+    .compare { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <div class="logo">LPU NEST 2025<br>Business Studies</div>
+    <div class="subtitle">Complete Study Guide</div>
+  </div>
+  <nav>
+    <a href="#s1"><span class="num">1</span>Nature &amp; Significance of Mgmt</a>
+    <a href="#s2"><span class="num">2</span>Functions of Management</a>
+    <a href="#s3"><span class="num">3</span>Business Environment</a>
+    <a href="#s4"><span class="num">4</span>Authority &amp; Responsibility</a>
+    <a href="#s5"><span class="num">5</span>Leadership</a>
+    <a href="#s6"><span class="num">6</span>Communication</a>
+    <a href="#s7"><span class="num">7</span>Financial Management</a>
+    <a href="#s8"><span class="num">8</span>Marketing Management</a>
+    <a href="#s9"><span class="num">9</span>Consumer Protection</a>
+  </nav>
+  <div id="sidebar-footer">LPU NEST Preparation • 2025–26</div>
+</aside>
+ 
+<!-- MAIN CONTENT -->
+<main id="main">
+ 
+<!-- HERO -->
+<div id="hero">
+  <h1>Business Studies<br>Complete NEST Guide</h1>
+  <p>All 9 syllabus units · Full theory · Exam questions · PYQ patterns</p>
+  <div class="tags">
+    <span class="tag">LPU NEST</span>
+    <span class="tag">Class 12 Business Studies</span>
+    <span class="tag">MCQ + Short + Long</span>
+    <span class="tag">9 Units</span>
+  </div>
+</div>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 1: NATURE & SIGNIFICANCE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="sec-title">Nature &amp; Significance of Management <span class="badge">Unit 1</span></div>
+  <div class="sec-desc">Covers definition, characteristics, importance, types, administration, functions overview, and Fayol's + Taylor's principles.</div>
+ 
+  <h3>1.1 What is Management?</h3>
+  <p>Management is the <strong>process of planning, organising, staffing, directing, and controlling</strong> the activities of an organisation to achieve specified objectives through the efficient use of resources.</p>
+  <div class="box info">
+    <div class="box-title">Key Definition</div>
+    <p><em>"Management is the art of getting things done through and with people in formally organised groups." — Harold Koontz</em></p>
+    <p><em>"Management is a distinct process consisting of planning, organising, actuating, and controlling, performed to determine and accomplish the objectives by the use of people and resources." — George R. Terry</em></p>
+  </div>
+ 
+  <h3>1.2 Characteristics of Management</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Goal-Oriented</h4><p>All management activities are directed towards achieving organisational goals.</p></div>
+    <div class="card"><h4>Pervasive</h4><p>Applies to all types of organisations – business, non-business, social, etc.</p></div>
+    <div class="card navy"><h4>Multi-Dimensional</h4><p>Involves managing work, people, and operations simultaneously.</p></div>
+    <div class="card green"><h4>Continuous Process</h4><p>Ongoing, never-ending – plans are always being made, implemented, reviewed.</p></div>
+    <div class="card info"><h4>Group Activity</h4><p>Involves efforts of multiple individuals working together toward shared goals.</p></div>
+    <div class="card red"><h4>Dynamic Function</h4><p>Adapts to the changing environment – social, political, technological.</p></div>
+    <div class="card"><h4>Intangible Force</h4><p>Cannot be seen, only its results (profit, growth, satisfaction) can be felt.</p></div>
+    <div class="card"><h4>Social Process</h4><p>Deals with people and social relationships, so it has a social dimension.</p></div>
+  </div>
+ 
+  <h3>1.3 Importance / Significance of Management</h3>
+  <ul>
+    <li><strong>Helps achieve group goals</strong> – Directs the group effort towards common objectives.</li>
+    <li><strong>Increases efficiency</strong> – Optimal use of physical and human resources, reducing cost and waste.</li>
+    <li><strong>Creates dynamic organisation</strong> – Adapts to change, balances organisational objectives with environment.</li>
+    <li><strong>Helps achieve personal objectives</strong> – Through motivation and leadership, aligns personal goals with organisational goals.</li>
+    <li><strong>Development of society</strong> – Good management leads to better products, employment generation, and social welfare.</li>
+  </ul>
+ 
+  <h3>1.4 Management as a Science, Art, and Profession</h3>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Management as Science</div>
+      <div class="col-body">
+        <ul>
+          <li>Has systematised body of knowledge</li>
+          <li>Principles are universal</li>
+          <li>Based on cause-and-effect relationships</li>
+          <li>But NOT an exact science (like physics) because humans are unpredictable</li>
+        </ul>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Management as Art</div>
+      <div class="col-body">
+        <ul>
+          <li>Involves creative application of knowledge</li>
+          <li>Personal skill and judgement required</li>
+          <li>Improves through practice</li>
+          <li>No single best way – managers adapt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="box success">
+    <div class="box-title">Management as Profession</div>
+    <ul>
+      <li>Has specialised knowledge (Management degree/MBA)</li>
+      <li>Restricted entry (not like traditional professions such as medicine/law, but formal education required)</li>
+      <li>Code of conduct (ethical guidelines by management bodies like AIMA)</li>
+      <li>Service motive along with earning</li>
+    </ul>
+    <p><strong>Conclusion:</strong> Management is a <em>science as well as an art</em>. It is emerging as a profession but NOT a full profession like law or medicine.</p>
+  </div>
+ 
+  <h3>1.5 Levels of Management</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Top Level Management</h4>
+      <p>Board of Directors, CEO, MD. Sets overall goals, policies, strategies. Deals with external environment.</p>
+    </div>
+    <div class="card navy">
+      <h4>Middle Level Management</h4>
+      <p>Departmental heads, Divisional managers. Interprets policies, coordinates departments, trains supervisors.</p>
+    </div>
+    <div class="card green">
+      <h4>Operational / Lower Level</h4>
+      <p>Supervisors, Foremen, Section Officers. Direct supervision of workers, ensure quality and output at ground level.</p>
+    </div>
+  </div>
+ 
+  <h3>1.6 Management vs Administration</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Basis</th><th>Management</th><th>Administration</th></tr></thead>
+      <tbody>
+        <tr><td>Nature</td><td>Executing / Doing function</td><td>Thinking / Deciding function</td></tr>
+        <tr><td>Level</td><td>Middle and lower level</td><td>Top level</td></tr>
+        <tr><td>Focus</td><td>Implementing policies</td><td>Formulating policies</td></tr>
+        <tr><td>Skills</td><td>Technical and human skills</td><td>Conceptual skills</td></tr>
+        <tr><td>Found in</td><td>Business organisations</td><td>Govt, military, educational institutions</td></tr>
+        <tr><td>Who</td><td>Managers, supervisors</td><td>Owners, shareholders, directors</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box warn"><div class="box-title">Note for Exam</div><p>Many scholars like <strong>Oliver Sheldon</strong> distinguish administration from management. However in modern usage, in business organisations, management includes administration. This is a common MCQ trap.</p></div>
+ 
+  <h3>1.7 Fayol's 14 Principles of Management</h3>
+  <div class="box info"><div class="box-title">Henri Fayol (1841–1925)</div><p>French industrialist, considered the "Father of Modern Management". Published "General and Industrial Management" (1916). Gave 14 principles applicable universally.</p></div>
+  
+  <div class="principle"><div class="pnum">1</div><div class="pcontent"><h4>Division of Work</h4><p>Work should be divided into small tasks; specialisation increases output. E.g. assembly line production.</p></div></div>
+  <div class="principle"><div class="pnum">2</div><div class="pcontent"><h4>Authority and Responsibility</h4><p>Authority (right to give orders) and Responsibility (obligation to perform) must go together. If authority > responsibility = misuse. If responsibility > authority = ineffectiveness.</p></div></div>
+  <div class="principle"><div class="pnum">3</div><div class="pcontent"><h4>Discipline</h4><p>Obedience, application, energy, respectful behaviour. Achieved through good supervision, clear agreements, judicious use of penalties.</p></div></div>
+  <div class="principle"><div class="pnum">4</div><div class="pcontent"><h4>Unity of Command</h4><p>An employee should receive orders from only ONE superior. Prevents confusion and conflict.</p></div></div>
+  <div class="principle"><div class="pnum">5</div><div class="pcontent"><h4>Unity of Direction</h4><p>One head, one plan for a group of activities having the same objective. Ensures coordination.</p></div></div>
+  <div class="principle"><div class="pnum">6</div><div class="pcontent"><h4>Subordination of Individual Interest to General Interest</h4><p>Organisational goals must take priority over personal goals.</p></div></div>
+  <div class="principle"><div class="pnum">7</div><div class="pcontent"><h4>Remuneration</h4><p>Pay should be fair and satisfactory to both the employer and employees. Should motivate.</p></div></div>
+  <div class="principle"><div class="pnum">8</div><div class="pcontent"><h4>Centralisation and Decentralisation</h4><p>Balance between concentration of authority (centralisation) and distribution of authority (decentralisation). Depends on organisation size and circumstances.</p></div></div>
+  <div class="principle"><div class="pnum">9</div><div class="pcontent"><h4>Scalar Chain (Gang Plank)</h4><p>Formal chain of authority from top to bottom. <strong>Gang Plank</strong> = horizontal communication shortcut allowed in urgent situations.</p></div></div>
+  <div class="principle"><div class="pnum">10</div><div class="pcontent"><h4>Order</h4><p>"A place for everything and everything in its place." Both material and social order. Right person in right place.</p></div></div>
+  <div class="principle"><div class="pnum">11</div><div class="pcontent"><h4>Equity</h4><p>Combination of kindness and justice. Fair treatment to all employees at all levels.</p></div></div>
+  <div class="principle"><div class="pnum">12</div><div class="pcontent"><h4>Stability of Tenure</h4><p>Frequent employee turnover is bad; employees need time to settle and be productive. Security of job is essential.</p></div></div>
+  <div class="principle"><div class="pnum">13</div><div class="pcontent"><h4>Initiative</h4><p>Employees should be encouraged to take initiative and suggest improvements. Gives them job satisfaction.</p></div></div>
+  <div class="principle"><div class="pnum">14</div><div class="pcontent"><h4>Esprit de Corps (Team Spirit)</h4><p>"Unity is strength." Promotes team spirit and harmony. Avoid divide-and-rule. Use verbal communication over written for minor issues.</p></div></div>
+ 
+  <h3>1.8 Taylor's Scientific Management</h3>
+  <div class="box info"><div class="box-title">F.W. Taylor (1856–1915)</div><p>"Father of Scientific Management". Focus: <strong>Shop floor / operational level</strong>. Main book: "Principles of Scientific Management" (1911). He believed the principal object of management should be "maximum prosperity for employer + maximum prosperity for each employee."</p></div>
+  
+  <h4>Principles of Scientific Management:</h4>
+  <ul>
+    <li><strong>Science, not Rule of Thumb</strong> – Replace old rule-of-thumb methods with scientific study of each element of work.</li>
+    <li><strong>Harmony, not Discord</strong> – Mental revolution needed; employers and workers should view each other as partners.</li>
+    <li><strong>Cooperation, not Individualism</strong> – Replace competition with mutual cooperation.</li>
+    <li><strong>Development of Each and Every Person</strong> – Scientific selection and training of workers.</li>
+    <li><strong>Maximum Output, not Restricted Output</strong> – Maximise production rather than limiting it.</li>
+  </ul>
+ 
+  <h4>Techniques of Scientific Management:</h4>
+  <div class="card-grid">
+    <div class="card"><h4>Time Study</h4><p>Determines standard time to complete a job. Sets fair piece rates.</p></div>
+    <div class="card"><h4>Motion Study</h4><p>Removes unnecessary movements. Finds best way to do a task (Therbligs).</p></div>
+    <div class="card navy"><h4>Fatigue Study</h4><p>Determines frequency and duration of rest intervals to maintain efficiency.</p></div>
+    <div class="card green"><h4>Method Study</h4><p>Best method of doing a job determined for cost minimisation and quality.</p></div>
+    <div class="card"><h4>Differential Piece Wage</h4><p>Efficient workers (above standard) get higher rate; inefficient workers get lower rate. Strong incentive.</p></div>
+    <div class="card info"><h4>Functional Foremanship</h4><p>8 specialists supervise different aspects of work: 4 in planning, 4 in production. Violates Unity of Command.</p></div>
+    <div class="card"><h4>Standardisation</h4><p>Standardising tools, methods, working conditions, quality, amount of work.</p></div>
+    <div class="card red"><h4>Mental Revolution</h4><p>Both managers and workers should have a complete change in attitude towards each other.</p></div>
+  </div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 1</h3>
+ 
+    <div class="q-item">
+      <span class="q-label mcq">MCQ</span>
+      <p class="q-text">Who is known as the "Father of Scientific Management"?</p>
+      <p class="q-ans"><strong>Answer:</strong> F.W. Taylor. [Henri Fayol = Father of Modern/General Management]</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label mcq">MCQ</span>
+      <p class="q-text">Which principle of Fayol states that a subordinate should receive orders from only one superior?</p>
+      <p class="q-ans"><strong>Answer:</strong> Unity of Command.</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label mcq">MCQ</span>
+      <p class="q-text">"Gang Plank" is associated with which principle of Fayol?</p>
+      <p class="q-ans"><strong>Answer:</strong> Scalar Chain. Gang plank allows direct horizontal communication between employees of same level in urgent situations.</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label pyq">PYQ Pattern</span>
+      <p class="q-text">Functional Foremanship violates which principle of Fayol?</p>
+      <p class="q-ans"><strong>Answer:</strong> Unity of Command — because Taylor's Functional Foremanship has 8 foremen giving orders, while Fayol says only one boss per employee.</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label short">Short Answer</span>
+      <p class="q-text">Distinguish between Management and Administration.</p>
+      <p class="q-ans">Refer to the comparison table above. Key points: Management = executing policies at middle/lower level. Administration = formulating policies at top level.</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label long">Long Answer</span>
+      <p class="q-text">Explain Fayol's 14 principles of management. How are they relevant in modern organisations?</p>
+      <p class="q-ans">Cover all 14 principles with brief explanation. Modern relevance: Unity of command still relevant in matrix organisations, Equity in HR practices, Esprit de corps in team building, etc.</p>
+    </div>
+    <div class="q-item">
+      <span class="q-label mcq">MCQ</span>
+      <p class="q-text">Management is considered as an inexact science because:</p>
+      <p class="q-ans"><strong>Answer:</strong> It deals with human beings whose behaviour cannot be accurately predicted. Unlike physics, results vary with different people in different situations.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 2: FUNCTIONS OF MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="sec-title">Functions of Management <span class="badge">Unit 2</span></div>
+  <div class="sec-desc">POSDCORB (Planning, Organising, Staffing, Directing, Controlling, Reporting, Budgeting). Focus: Planning, Organising, Staffing, Directing, Motivating, Controlling.</div>
+ 
+  <h3>2.1 Planning</h3>
+  <p>Planning is the <strong>primary function</strong> of management. It involves deciding in advance: <em>What to do, When to do, How to do, and Who will do it.</em> It is intellectual/mental work – thinking before acting. It bridges the gap between where we are and where we want to be.</p>
+ 
+  <h4>Features of Planning:</h4>
+  <ul>
+    <li><strong>Primary function</strong> – First step in management process; precedes all other functions.</li>
+    <li><strong>Futuristic</strong> – Always concerned with the future.</li>
+    <li><strong>Continuous process</strong> – Never-ending; review and revision are constant.</li>
+    <li><strong>Pervasive</strong> – Required at all levels of management.</li>
+    <li><strong>Goal-oriented</strong> – Plans are always focused on organisational objectives.</li>
+    <li><strong>Involves decision-making</strong> – Selecting the best course of action from alternatives.</li>
+    <li><strong>Mental exercise</strong> – Requires creative thinking, analysis, and foresight.</li>
+  </ul>
+ 
+  <h4>Importance of Planning:</h4>
+  <ul>
+    <li>Provides direction and reduces aimless activity</li>
+    <li>Reduces risks of uncertainty</li>
+    <li>Reduces overlapping and wasteful activities</li>
+    <li>Promotes innovative and creative thinking</li>
+    <li>Facilitates decision-making</li>
+    <li>Establishes standards for controlling</li>
+  </ul>
+ 
+  <h4>Limitations of Planning:</h4>
+  <div class="box warn">
+    <div class="box-title">Planning Limitations (Important for MCQ)</div>
+    <ul>
+      <li>Rigidity – plans may become a barrier to change</li>
+      <li>May not work in dynamic/uncertain environment</li>
+      <li>Reduces creativity (once a plan is made, managers follow it mechanically)</li>
+      <li>Involves huge cost in time and money</li>
+      <li>Internal limitations: unreliable premises, false sense of security</li>
+    </ul>
+  </div>
+ 
+  <h4>Steps in Planning:</h4>
+  <div class="steps">
+    <div class="step"><div class="step-content"><h4>Setting Objectives</h4><p>Define what is to be achieved. SMART: Specific, Measurable, Achievable, Realistic, Time-bound.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Developing Premises</h4><p>Establish planning assumptions about the future environment (forecasting).</p></div></div>
+    <div class="step"><div class="step-content"><h4>Identifying Alternatives</h4><p>List all possible courses of action to achieve the objectives.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Evaluating Alternatives</h4><p>Weigh pros and cons of each alternative against objectives and resources.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Selecting Best Alternative</h4><p>Choose the best plan. May combine elements of multiple alternatives.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Implementing the Plan</h4><p>Put the plan into action with resources allocated.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Follow Up / Review</h4><p>Monitor implementation and take corrective action if needed.</p></div></div>
+  </div>
+ 
+  <h4>Types of Plans:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Type</th><th>Description</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Objectives</strong></td><td>Specific desired results in a time period</td><td>Increase sales by 20% in one year</td></tr>
+      <tr><td><strong>Strategy</strong></td><td>Comprehensive plan to achieve objectives</td><td>Market penetration, diversification</td></tr>
+      <tr><td><strong>Policy</strong></td><td>General guidelines for decision-making</td><td>"Credit only to established customers"</td></tr>
+      <tr><td><strong>Procedure</strong></td><td>Exact steps for routine activities</td><td>Steps to process a purchase order</td></tr>
+      <tr><td><strong>Method</strong></td><td>Prescribed way of a single task in a procedure</td><td>How to fill a form</td></tr>
+      <tr><td><strong>Rule</strong></td><td>Specific action to be taken / not taken</td><td>"No smoking on premises"</td></tr>
+      <tr><td><strong>Programme</strong></td><td>Combination of goals, policies, procedures, rules and tasks</td><td>Training programme, ad campaign</td></tr>
+      <tr><td><strong>Budget</strong></td><td>Plan expressed in numerical/financial terms</td><td>Sales budget, cash budget</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h3>2.2 Organising</h3>
+  <p>Organising is the process of defining and grouping the activities of the enterprise and establishing authority relationships among them. It creates the <strong>structure</strong> of the organisation.</p>
+  <p><strong>Steps in Organising:</strong> Identification and division of work → Departmentalisation → Assignment of duties → Establishing authority relationships.</p>
+ 
+  <h4>Importance of Organising:</h4>
+  <ul>
+    <li>Benefits of specialisation; clear roles avoid duplication</li>
+    <li>Clarity in working relationships, accountability</li>
+    <li>Optimum utilisation of resources</li>
+    <li>Adaptation to change; facilitates growth and diversification</li>
+    <li>Promotes development of personnel through delegation</li>
+  </ul>
+ 
+  <h4>Formal vs Informal Organisation:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Formal Organisation</div>
+      <div class="col-body"><ul>
+        <li>Deliberately created by management</li>
+        <li>Defined roles, authority, responsibilities</li>
+        <li>Follows scalar chain</li>
+        <li>Impersonal relationships</li>
+        <li>Rigid, stable structure</li>
+        <li>E.g. Finance Dept, Sales Dept</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Informal Organisation</div>
+      <div class="col-body"><ul>
+        <li>Emerges spontaneously from social interaction</li>
+        <li>No defined roles; personal relationships</li>
+        <li>Does not follow scalar chain</li>
+        <li>Fills gaps in formal communication</li>
+        <li>Flexible, evolving</li>
+        <li>E.g. Lunch group, sports club at workplace</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h4>Span of Management (Span of Control):</h4>
+  <p>Number of subordinates that a manager can effectively supervise. <strong>Wide span</strong> = many subordinates, flat structure. <strong>Narrow span</strong> = fewer subordinates, tall structure. Optimal span depends on: capability of manager, nature of work, degree of delegation, clarity of plans.</p>
+ 
+  <h3>2.3 Staffing</h3>
+  <p>Staffing is the management function concerned with obtaining, maintaining, and developing people in the organisation. It is a <strong>continuous</strong> function because human resource requirements keep changing.</p>
+ 
+  <h4>Steps in Staffing (Staffing Process):</h4>
+  <div class="steps">
+    <div class="step"><div class="step-content"><h4>Estimating Manpower Requirements</h4><p>Determine the number and types of personnel required. Workload analysis + Workforce analysis.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Recruitment</h4><p>Process of searching for and stimulating prospective candidates. Creates a pool of applicants.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Selection</h4><p>Process of choosing the right person from the pool. Choosing best fit for the job.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Placement and Orientation</h4><p>Assigning selected candidates to appropriate jobs. Induction/orientation introduces them to the organisation.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Training and Development</h4><p>Improving current job performance (training) and future capabilities (development).</p></div></div>
+    <div class="step"><div class="step-content"><h4>Performance Appraisal</h4><p>Evaluating performance against pre-set standards. Basis for promotion, demotion, transfer.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Promotion and Career Planning</h4><p>Advancement to higher positions; long-term career development.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Compensation</h4><p>Determining fair pay structure: wages, salary, incentives, fringe benefits.</p></div></div>
+  </div>
+ 
+  <h4>Sources of Recruitment:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Internal Sources</div>
+      <div class="col-body"><ul>
+        <li><strong>Transfers</strong> – Moving employee to similar job in another dept/location</li>
+        <li><strong>Promotions</strong> – Moving to higher level with greater authority</li>
+        <li><strong>Employee referrals</strong> – Existing employees suggest candidates</li>
+        <li><strong>Advantages:</strong> Economical, motivates existing staff, loyal employees, no training needed</li>
+        <li><strong>Disadvantages:</strong> Limited choice, inbreeding, conflict if passed over</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">External Sources</div>
+      <div class="col-body"><ul>
+        <li>Direct recruitment (factory gate), advertisements</li>
+        <li>Employment exchanges, placement agencies</li>
+        <li>Campus recruitment, web publishing</li>
+        <li>Labour contractors, casual callers</li>
+        <li><strong>Advantages:</strong> Fresh talent, wider choice, new ideas</li>
+        <li><strong>Disadvantages:</strong> Expensive, time-consuming, may not fit culture</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h4>Selection Process:</h4>
+  <p>Selection = <strong>"Negative process"</strong> (rejecting unsuitable candidates). Recruitment = Positive (attracting candidates).</p>
+  <div class="tag-row">
+    <span class="tag-pill">Preliminary Screening</span>
+    <span class="tag-pill">Selection Tests</span>
+    <span class="tag-pill">Employment Interview</span>
+    <span class="tag-pill">Reference Checks</span>
+    <span class="tag-pill">Medical Examination</span>
+    <span class="tag-pill">Final Selection / Appointment Letter</span>
+  </div>
+  <p><strong>Types of Selection Tests:</strong> Intelligence test, Aptitude test, Personality test, Trade test, Interest test, Polygraph test.</p>
+ 
+  <h4>Training &amp; Development:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Training</div>
+      <div class="col-body"><ul>
+        <li>Short-term, specific job-focused</li>
+        <li>For current job performance</li>
+        <li>For workers and supervisors</li>
+        <li>Imparts skills</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Development</div>
+      <div class="col-body"><ul>
+        <li>Long-term, conceptual &amp; general</li>
+        <li>For future positions / growth</li>
+        <li>For managers and executives</li>
+        <li>Imparts knowledge and vision</li>
+      </ul></div>
+    </div>
+  </div>
+  <h4>Methods of Training:</h4>
+  <ul>
+    <li><strong>On-the-job:</strong> Apprenticeship, internship, job rotation, job instruction/coaching, committee assignments, understudy</li>
+    <li><strong>Off-the-job:</strong> Vestibule training, classroom training, case study, role playing, sensitivity training, programmed instruction</li>
+  </ul>
+ 
+  <h3>2.4 Directing</h3>
+  <p>Directing is the <strong>heart of management</strong>. It involves leading, influencing, guiding, and supervising subordinates towards the achievement of organisational goals.</p>
+  <p><strong>Elements of Directing:</strong> Supervision · Motivation · Leadership · Communication</p>
+ 
+  <h3>2.5 Motivation</h3>
+  <p>Motivation is the <strong>internal driving force</strong> that induces a person to behave in a particular way. It is the process of stimulating people to take desired actions.</p>
+ 
+  <div class="theory-box">
+    <div class="theory-head">Maslow's Hierarchy of Needs (1943)</div>
+    <div class="theory-body">
+      <p>Abraham Maslow arranged human needs in a 5-level pyramid. Lower needs must be substantially satisfied before higher needs become motivators:</p>
+      <ol>
+        <li><strong>Physiological Needs</strong> – Food, water, shelter, clothing. (Satisfied by: basic wages)</li>
+        <li><strong>Safety Needs</strong> – Security, protection from harm. (Satisfied by: job security, pension, insurance)</li>
+        <li><strong>Social/Belonging Needs</strong> – Friendship, love, acceptance. (Satisfied by: team work, social activities)</li>
+        <li><strong>Esteem Needs</strong> – Status, recognition, self-respect. (Satisfied by: awards, titles, promotions)</li>
+        <li><strong>Self-Actualisation</strong> – Realising full potential, creativity. (Satisfied by: challenging work, autonomy)</li>
+      </ol>
+      <p><em>Limitation: People don't always follow this hierarchy rigidly. Cultural differences exist.</em></p>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">Herzberg's Two-Factor Theory (Motivation-Hygiene Theory)</div>
+    <div class="theory-body">
+      <div class="compare">
+        <div style="padding-right:10px">
+          <p><strong>Hygiene Factors (Maintenance Factors)</strong><br>Absence causes dissatisfaction; Presence does NOT lead to satisfaction. Must be present to avoid dissatisfaction.</p>
+          <ul><li>Company policy and administration</li><li>Supervision quality</li><li>Salary, job security</li><li>Working conditions</li><li>Interpersonal relations</li></ul>
+        </div>
+        <div>
+          <p><strong>Motivating Factors (Satisfiers)</strong><br>Presence causes satisfaction and motivation. Absence does NOT cause dissatisfaction.</p>
+          <ul><li>Achievement, Recognition</li><li>Work itself (interesting/challenging)</li><li>Responsibility, Advancement</li><li>Growth and development</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">McGregor's Theory X and Theory Y</div>
+    <div class="theory-body">
+      <div class="compare">
+        <div style="padding-right:10px">
+          <p><strong>Theory X (Negative)</strong></p>
+          <ul><li>Workers are lazy, dislike work</li><li>Must be coerced, controlled, directed</li><li>Avoid responsibility</li><li>Need close supervision</li><li>Autocratic management style</li></ul>
+        </div>
+        <div>
+          <p><strong>Theory Y (Positive)</strong></p>
+          <ul><li>Work is natural; workers enjoy it</li><li>Self-directed, creative, responsible</li><li>Seek responsibility</li><li>Need only general supervision</li><li>Democratic, participative style</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <h4>Types / Incentives of Motivation:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Financial / Monetary Incentives</div>
+      <div class="col-body"><ul>
+        <li>Pay and allowances (wages, salary, dearness allowance)</li>
+        <li>Bonus, profit sharing</li>
+        <li>Retirement benefits (PF, Gratuity, Pension)</li>
+        <li>Perquisites (company car, housing, medical)</li>
+        <li>Stock options (ESOPs)</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Non-Financial Incentives</div>
+      <div class="col-body"><ul>
+        <li>Status and recognition</li>
+        <li>Job security, career advancement</li>
+        <li>Job enrichment (more challenging, meaningful)</li>
+        <li>Participation in decision-making</li>
+        <li>Organisational climate (good working environment)</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h3>2.6 Controlling</h3>
+  <p>Controlling is the process of <strong>measuring performance against standards</strong> and taking corrective action when needed. It ensures that everything goes as per the plan.</p>
+  <p><em>"The managerial function of controlling involves measuring and correcting the performance of activities of subordinates in order to make sure that enterprise objectives and plans devised to attain them are accomplished." – Koontz and O'Donnell</em></p>
+ 
+  <h4>Steps in Controlling:</h4>
+  <div class="steps">
+    <div class="step"><div class="step-content"><h4>Setting Performance Standards</h4><p>Quantitative (units, revenue) or qualitative (customer satisfaction) benchmarks.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Measuring Actual Performance</h4><p>Comparing actual output using observation, reports, samples.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Comparing Actual with Standards</h4><p>Finding the deviation (favourable or unfavourable).</p></div></div>
+    <div class="step"><div class="step-content"><h4>Analysing Deviations</h4><p>Determine critical deviations. Principle of Exception – focus only on significant deviations.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Taking Corrective Action</h4><p>Revise standards, improve methods, provide training, reassign staff.</p></div></div>
+  </div>
+ 
+  <h4>Importance of Controlling:</h4>
+  <ul>
+    <li>Accomplishing organisational goals</li>
+    <li>Judging accuracy of standards</li>
+    <li>Making efficient use of resources</li>
+    <li>Improving employee motivation</li>
+    <li>Ensuring order and discipline</li>
+    <li>Facilitates coordination in action</li>
+  </ul>
+  <div class="box info"><div class="box-title">Relationship Between Planning &amp; Controlling</div><p>Planning and controlling are <strong>inseparable twins</strong>. Planning sets targets → Controlling measures performance against those targets → Results of controlling feed back into planning. <strong>"Planning is looking ahead; Controlling is looking back."</strong></p></div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 2</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which is the primary/first function of management?</p><p class="q-ans"><strong>Answer:</strong> Planning. It precedes all other functions.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Recruitment is described as a _____ process and selection as a _____ process.</p><p class="q-ans"><strong>Answer:</strong> Positive process; Negative process.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">According to Maslow's theory, which need becomes active after social needs are satisfied?</p><p class="q-ans"><strong>Answer:</strong> Esteem Needs (recognition, status, self-respect).</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Salary is a hygiene factor according to Herzberg. What does this mean?</p><p class="q-ans">It means that paying a good salary will NOT motivate employees, but NOT paying adequate salary WILL demotivate/dissatisfy them. Hygiene factors prevent dissatisfaction; they don't create motivation.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">Differentiate between Training and Development.</p><p class="q-ans">Training = short-term, specific, for current job, for workers. Development = long-term, conceptual, for future roles, for managers.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which of the following is NOT a financial incentive? (a) Bonus (b) Status (c) Profit sharing (d) ESOPs</p><p class="q-ans"><strong>Answer:</strong> (b) Status – it is a non-financial incentive.</p></div>
+    <div class="q-item"><span class="q-label long">Long</span><p class="q-text">What is controlling? Explain its importance and steps in the controlling process.</p><p class="q-ans">Define controlling → List 6 importances → Explain 5 steps (setting standards → measuring → comparing → analysing → corrective action). Mention Principle of Exception.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 3: BUSINESS ENVIRONMENT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="sec-title">Business Environment <span class="badge">Unit 3</span></div>
+  <div class="sec-desc">The sum total of all individuals, institutions, and forces outside the firm's direct control that influence the business. LPG reforms and Indian economic environment are key focus areas.</div>
+ 
+  <h3>3.1 What is Business Environment?</h3>
+  <p>Business environment refers to the <strong>aggregate of all conditions, events, and influences</strong> that surround and affect the business. It includes both internal and external factors.</p>
+ 
+  <h4>Features of Business Environment:</h4>
+  <ul>
+    <li><strong>Totality of External Forces</strong> – Sum of all external forces affecting business</li>
+    <li><strong>Specific and General Forces</strong> – Some directly affect individual firms (competitors, suppliers); others affect all firms (GDP, inflation)</li>
+    <li><strong>Interrelatedness</strong> – Different elements are interconnected</li>
+    <li><strong>Dynamic Nature</strong> – Constantly changing</li>
+    <li><strong>Uncertainty</strong> – Future environment cannot be predicted with certainty</li>
+    <li><strong>Complexity</strong> – Multiple factors interact in complex ways</li>
+    <li><strong>Relative impact</strong> – Different firms are affected differently by the same environment</li>
+  </ul>
+ 
+  <h4>Importance of Business Environment:</h4>
+  <ul>
+    <li>Enables firm to identify opportunities and get first-mover advantage</li>
+    <li>Helps identify threats and gives early warning signals</li>
+    <li>Helps in tapping useful resources</li>
+    <li>Coping with rapid changes</li>
+    <li>Assists in planning and policy formulation</li>
+    <li>Helps in improving performance</li>
+  </ul>
+ 
+  <h3>3.2 Dimensions / Types of Business Environment</h3>
+ 
+  <div class="theory-box">
+    <div class="theory-head">1. Economic Environment</div>
+    <div class="theory-body">
+      <p>Refers to the economic system of the country, stages of economic development, economic policies, and macroeconomic variables that affect business.</p>
+      <p><strong>Key Components:</strong></p>
+      <ul>
+        <li>Stage of economic development (developing, developed, underdeveloped)</li>
+        <li>Economic policies: Industrial, trade, fiscal, and monetary policy</li>
+        <li>Economic conditions: GDP, inflation rate, interest rates, per capita income</li>
+        <li>Economic systems: Capitalist, Socialist, Mixed</li>
+        <li>Availability of credit, infrastructure</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">2. Social / Cultural Environment</div>
+    <div class="theory-body">
+      <ul>
+        <li><strong>Social factors:</strong> Customs, traditions, tastes, social values, attitudes towards work, education, family structure</li>
+        <li><strong>Cultural factors:</strong> Beliefs, religion, language, lifestyle, social institutions</li>
+        <li>Affects: Product design, marketing strategy, HRM, CSR activities</li>
+        <li>E.g. Growing health consciousness → demand for organic food, gyms</li>
+        <li>E.g. Nuclear families → demand for smaller homes, single-serve products</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">3. Legal Environment</div>
+    <div class="theory-body">
+      <ul>
+        <li>Laws, regulations, court decisions that govern business conduct</li>
+        <li><strong>Important Legislation in India:</strong></li>
+        <ul>
+          <li>Companies Act, 2013</li>
+          <li>Consumer Protection Act, 2019</li>
+          <li>Competition Act, 2002</li>
+          <li>FEMA (Foreign Exchange Management Act), 1999</li>
+          <li>GST (Goods and Services Tax Act)</li>
+          <li>Environmental Protection Act</li>
+          <li>Labour laws (Factories Act, Minimum Wages Act, etc.)</li>
+        </ul>
+        <li>Affects: Business structure, operations, obligations to various stakeholders</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">4. Technological Environment</div>
+    <div class="theory-body">
+      <ul>
+        <li>Forces relating to development of new technology, pace of change, R&amp;D activities</li>
+        <li>Affects: Production methods, products, competition, cost structures</li>
+        <li>Rapid technology = opportunity for innovators, threat for non-adopters</li>
+        <li>E.g. Digital payment revolution → threat for cheque-clearing systems, opportunity for fintech firms</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">5. Political / Government Environment</div>
+    <div class="theory-body">
+      <ul>
+        <li>Government policies, political stability, government's attitude towards business</li>
+        <li>Includes: Tax policies, trade regulations, labour laws, subsidies</li>
+        <li>E.g. "Make in India" → opportunity for domestic manufacturers</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <h3>3.3 Economic Environment in India – LPG Reforms (1991)</h3>
+  <div class="box danger">
+    <div class="box-title">Most Important Topic for LPU NEST</div>
+    <p>India faced a severe economic crisis in 1991 – BOP deficit, depleted foreign reserves (only $1 billion), inflation, and fiscal deficit. PM Narasimha Rao and Finance Minister Dr. Manmohan Singh announced landmark economic reforms.</p>
+  </div>
+ 
+  <div class="card-grid">
+    <div class="card">
+      <h4>L – Liberalisation</h4>
+      <p>Removing restrictions and controls from business to give more freedom. Dismantling the "Licence Raj".</p>
+      <ul style="font-size:12.5px; margin-top:8px">
+        <li>Abolition of Industrial Licensing (except few sectors)</li>
+        <li>Freedom to expand capacity</li>
+        <li>Price decontrol, import liberalisation</li>
+        <li>MRTP Act liberalised</li>
+      </ul>
+    </div>
+    <div class="card navy">
+      <h4>P – Privatisation</h4>
+      <p>Transfer of ownership from public sector to private sector. Reducing role of government in business.</p>
+      <ul style="font-size:12.5px; margin-top:8px">
+        <li>Disinvestment of PSUs</li>
+        <li>Opening sectors to private players</li>
+        <li>Strategic sale of government holdings</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h4>G – Globalisation</h4>
+      <p>Integration of India's economy with the world economy. Creating borderless business environment.</p>
+      <ul style="font-size:12.5px; margin-top:8px">
+        <li>Reduction of import duties</li>
+        <li>Foreign Direct Investment (FDI) liberalised</li>
+        <li>MNCs allowed to enter India</li>
+        <li>Rupee made convertible on current account</li>
+        <li>India joined WTO (1995)</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <h4>Impact of LPG Reforms on Business &amp; Industry:</h4>
+  <div class="card-grid">
+    <div class="card red"><h4>Increasing Competition</h4><p>Domestic firms now compete with global MNCs. Pressure to improve quality and reduce costs.</p></div>
+    <div class="card"><h4>Technology Upgradation</h4><p>To compete, Indian firms upgraded to modern technology. Foreign collaboration increased.</p></div>
+    <div class="card info"><h4>More Demanding Customers</h4><p>More choices = consumers more quality-conscious, price-sensitive, and assertive.</p></div>
+    <div class="card green"><h4>Changing Business Practices</h4><p>Focus on quality, R&amp;D, brand building, better customer service.</p></div>
+    <div class="card navy"><h4>Need for HR Development</h4><p>Need for skilled workforce, training, continuous learning to meet global standards.</p></div>
+    <div class="card"><h4>Market Orientation</h4><p>Shift from production-orientation to market/customer-orientation.</p></div>
+  </div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 3</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">In which year did India launch the LPG reforms?</p><p class="q-ans"><strong>Answer:</strong> 1991 under PM P.V. Narasimha Rao with Dr. Manmohan Singh as Finance Minister.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which of the following is an example of political environment affecting business? (a) Change in fashion trends (b) New tax policy (c) Inflation rate (d) Population growth</p><p class="q-ans"><strong>Answer:</strong> (b) New tax policy.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Explain the concept of 'Liberalisation' and how it changed the Indian business environment.</p><p class="q-ans">Define liberalisation (removing restrictions) → mention abolition of licence raj, decontrol of prices, freedom to expand → Impact: more competition, better products, growth of private sector.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">How does technological environment affect business?</p><p class="q-ans">Rapid technology change creates opportunities for innovators and threats for traditional businesses. Forces companies to upgrade, affects production methods, product design, and competition levels.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">India's foreign exchange reserves were approximately how much before the 1991 crisis?</p><p class="q-ans"><strong>Answer:</strong> About $1 billion (barely enough for 2 weeks of imports).</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 4: AUTHORITY & RESPONSIBILITY -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="sec-title">Authority &amp; Responsibility <span class="badge">Unit 4</span></div>
+  <div class="sec-desc">Delegation of authority, accountability, and centralisation vs decentralisation are core exam topics.</div>
+ 
+  <h3>4.1 Authority, Responsibility, and Accountability</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Authority</h4>
+      <p>The <strong>right</strong> to give orders, take decisions, and command subordinates. Flows downward from top to bottom.</p>
+    </div>
+    <div class="card navy">
+      <h4>Responsibility</h4>
+      <p>The <strong>obligation</strong> to perform assigned tasks. Flows upward from subordinate to superior.</p>
+    </div>
+    <div class="card green">
+      <h4>Accountability</h4>
+      <p>The <strong>answerability</strong> for the outcome of the assigned task. Cannot be delegated.</p>
+    </div>
+  </div>
+ 
+  <div class="box warn"><div class="box-title">Key Principle</div><p><strong>Authority can be delegated, but Responsibility and Accountability CANNOT be fully delegated.</strong> When a manager delegates authority, they remain accountable for the results.</p></div>
+ 
+  <h3>4.2 Delegation of Authority</h3>
+  <p>Delegation is the process by which a manager <strong>assigns a portion of his/her work</strong> to subordinates along with the necessary authority to accomplish it. It is the foundation of management organisation.</p>
+ 
+  <h4>Elements of Delegation:</h4>
+  <div class="steps">
+    <div class="step"><div class="step-content"><h4>Assignment of Responsibility (Task)</h4><p>Manager assigns specific tasks/duties to subordinates that they want done.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Granting of Authority</h4><p>Along with the task, the authority (right to use resources, make decisions) is also delegated.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Creation of Accountability</h4><p>Subordinate becomes answerable for performing the task. Accountability cannot be fully shifted – manager remains accountable to superior.</p></div></div>
+  </div>
+ 
+  <h4>Importance of Delegation:</h4>
+  <ul>
+    <li><strong>Reduces workload of managers</strong> – Frees them for more important strategic work</li>
+    <li><strong>Employee development</strong> – Subordinates gain experience and grow</li>
+    <li><strong>Motivation</strong> – Delegation shows trust, acts as non-financial incentive</li>
+    <li><strong>Facilitates management of large organisations</strong></li>
+    <li><strong>Quicker decision-making</strong> – Decisions made at point of action</li>
+    <li><strong>Helps in growth and expansion</strong></li>
+  </ul>
+ 
+  <h4>Barriers to Delegation:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">From Manager's Side</div>
+      <div class="col-body"><ul>
+        <li>"I can do it better myself" attitude</li>
+        <li>Lack of confidence in subordinates</li>
+        <li>Fear of losing control or authority</li>
+        <li>Perfectionism – difficulty accepting others' work</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">From Subordinate's Side</div>
+      <div class="col-body"><ul>
+        <li>Fear of criticism if tasks fail</li>
+        <li>Lack of confidence in self</li>
+        <li>Lack of information or resources</li>
+        <li>Unwilling to accept responsibility</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h3>4.3 Centralisation vs Decentralisation</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Basis</th><th>Centralisation</th><th>Decentralisation</th></tr></thead>
+    <tbody>
+      <tr><td>Meaning</td><td>Concentration of authority at top levels</td><td>Distribution of authority to lower levels</td></tr>
+      <tr><td>Decision-making</td><td>Top-level managers decide everything</td><td>Lower-level managers empowered to decide</td></tr>
+      <tr><td>Speed</td><td>Slow due to bottleneck at top</td><td>Faster decisions at lower levels</td></tr>
+      <tr><td>Employee morale</td><td>Lower, less initiative</td><td>Higher, more motivation</td></tr>
+      <tr><td>Suited for</td><td>Small organisations, crisis situations</td><td>Large, geographically spread organisations</td></tr>
+      <tr><td>Uniformity</td><td>High – policies consistently applied</td><td>Low – different managers may decide differently</td></tr>
+      <tr><td>Risk</td><td>Overloads top management</td><td>Risk of misuse of authority at lower levels</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>Importance of Decentralisation:</h4>
+  <ul>
+    <li>Relieves top management of excessive workload</li>
+    <li>Develops initiative and competence in subordinates</li>
+    <li>Quick and better decisions (closest to problem)</li>
+    <li>Promotes sense of belonging and team spirit</li>
+    <li>Facilitates growth and diversification</li>
+    <li>Better control and supervision at each level</li>
+  </ul>
+ 
+  <div class="box info"><div class="box-title">Decentralisation vs Delegation</div><p><strong>Delegation</strong> is at the individual level between manager and subordinate. <strong>Decentralisation</strong> is an organisation-wide policy of distributing decision-making authority. Delegation is the means; decentralisation is the end result. All decentralisation involves delegation, but all delegation doesn't lead to decentralisation.</p></div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 4</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which element of delegation cannot be fully delegated?</p><p class="q-ans"><strong>Answer:</strong> Accountability. A manager can assign tasks and delegate authority, but cannot shed accountability to their own superior.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Authority flows _____ while responsibility flows _____.</p><p class="q-ans"><strong>Answer:</strong> Downward; Upward.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">"Decentralisation is not just delegation." Explain.</p><p class="q-ans">Delegation is manager-to-subordinate transfer of authority (individual level). Decentralisation is systematic dispersal of decision-making authority throughout the organisation (policy level). All delegation ≠ decentralisation, but all decentralisation involves delegation.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">State any four barriers to delegation of authority.</p><p class="q-ans">From manager: "I do it better" attitude, lack of confidence in subordinates, fear of losing authority. From subordinate: fear of criticism, lack of confidence, unwillingness to accept responsibility.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 5: LEADERSHIP -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="sec-title">Leadership <span class="badge">Unit 5</span></div>
+  <div class="sec-desc">Theories and styles of leadership are frequently tested in LPU NEST with MCQs on specific theorists and their frameworks.</div>
+ 
+  <h3>5.1 What is Leadership?</h3>
+  <p>Leadership is the <strong>ability to influence others</strong> towards the achievement of goals. A leader motivates, guides, and directs subordinates to achieve organisational objectives.</p>
+  <p><em>"Leadership is the process of influencing the behaviour of others to work willingly and enthusiastically for achieving predetermined goals." – George R. Terry</em></p>
+ 
+  <h4>Qualities of a Good Leader:</h4>
+  <div class="tag-row">
+    <span class="tag-pill">Physical Fitness &amp; Energy</span>
+    <span class="tag-pill">Intelligence</span>
+    <span class="tag-pill">Integrity / Honesty</span>
+    <span class="tag-pill">Decisiveness</span>
+    <span class="tag-pill">Communication Skills</span>
+    <span class="tag-pill">Self-confidence</span>
+    <span class="tag-pill">Initiative</span>
+    <span class="tag-pill">Empathy</span>
+    <span class="tag-pill">Adaptability</span>
+    <span class="tag-pill">Sociability</span>
+  </div>
+ 
+  <h3>5.2 Theories of Leadership</h3>
+ 
+  <div class="theory-box">
+    <div class="theory-head">1. Trait Theory (Great Man Theory)</div>
+    <div class="theory-body">
+      <p><strong>Core Idea:</strong> Leaders are born, not made. Effective leaders possess certain inborn traits/characteristics.</p>
+      <p><strong>Key Traits:</strong> Intelligence, self-confidence, determination, integrity, sociability, emotional stability.</p>
+      <p><strong>Critics (Stogdill, 1948 &amp; 1974)</strong> found no consistent set of traits across all leaders. Situation also matters.</p>
+      <p><em>Limitation: Ignores the role of followers and situational context. Cannot explain why all people with these traits are not leaders.</em></p>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">2. Behavioural Theories</div>
+    <div class="theory-body">
+      <p><strong>Core Idea:</strong> Leadership can be LEARNED. Focus on what leaders DO, not what they are.</p>
+      <p><strong>a) Ohio State Studies:</strong> Two dimensions: <em>Initiating Structure</em> (task-oriented) and <em>Consideration</em> (people-oriented). Best leaders are high on both.</p>
+      <p><strong>b) Michigan Studies (Likert):</strong> <em>Production-oriented</em> vs <em>Employee-oriented</em> leaders. Employee-oriented leaders are more effective.</p>
+      <p><strong>c) Blake &amp; Mouton's Managerial Grid:</strong> Two axes – Concern for Production (x) and Concern for People (y), each on scale of 1-9.</p>
+      <ul>
+        <li><strong>1,1 – Impoverished Management</strong>: Low concern for both (laissez-faire, avoids responsibility)</li>
+        <li><strong>9,1 – Authority-Compliance / Task Management</strong>: High production, low people (autocratic)</li>
+        <li><strong>1,9 – Country Club Management</strong>: High people, low production (overly friendly, poor results)</li>
+        <li><strong>5,5 – Middle of the Road Management</strong>: Compromise, mediocre results</li>
+        <li><strong>9,9 – Team Management</strong>: High on both. <strong>Ideal &amp; most effective.</strong></li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">3. Situational / Contingency Theories</div>
+    <div class="theory-body">
+      <p><strong>Core Idea:</strong> There is no single best leadership style. Effective leadership depends on the SITUATION.</p>
+      <p><strong>a) Fiedler's Contingency Model:</strong></p>
+      <ul>
+        <li>Used Least Preferred Co-worker (LPC) scale to measure style</li>
+        <li>Three situational factors: Leader-member relations, Task structure, Position power</li>
+        <li>Task-oriented leaders effective in very favourable or very unfavourable situations</li>
+        <li>Relationship-oriented leaders effective in moderate situations</li>
+      </ul>
+      <p><strong>b) Hersey &amp; Blanchard's Situational Leadership (SLT):</strong></p>
+      <ul>
+        <li>Leadership style depends on <strong>follower maturity/readiness</strong></li>
+        <li>4 styles: S1 Telling, S2 Selling, S3 Participating, S4 Delegating</li>
+        <li>S1 = Low maturity followers; S4 = High maturity followers</li>
+      </ul>
+      <p><strong>c) Path-Goal Theory (Robert House):</strong> Leader's job is to help followers attain their goals. Leader adapts style to fit follower needs and environment.</p>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">4. Transformational vs Transactional Leadership</div>
+    <div class="theory-body">
+      <div class="compare">
+        <div style="padding-right:10px">
+          <p><strong>Transactional Leadership</strong></p>
+          <ul>
+            <li>Exchange relationship: reward for work done</li>
+            <li>Focus on day-to-day operations</li>
+            <li>Manages by exception</li>
+            <li>Suitable for stable environments</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Transformational Leadership</strong></p>
+          <ul>
+            <li>Inspires followers to go beyond self-interest</li>
+            <li>Creates vision, changes culture</li>
+            <li>Charismatic, inspirational, intellectually stimulating</li>
+            <li>Suitable for change and innovation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <h3>5.3 Styles of Leadership</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Style</th><th>Description</th><th>When Effective</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Autocratic / Authoritarian</strong></td><td>Leader makes all decisions alone. One-way communication. Centralised authority. Strict control.</td><td>Crisis, military, unskilled workers, time-bound tasks</td></tr>
+      <tr><td><strong>Democratic / Participative</strong></td><td>Decisions made with subordinate participation. Two-way communication. Authority shared. High morale.</td><td>Creative teams, professional staff, problem-solving tasks</td></tr>
+      <tr><td><strong>Laissez-faire / Free-rein</strong></td><td>Leader gives complete freedom. Subordinates take own decisions. Minimal supervision. Full delegation.</td><td>Highly skilled, self-motivated experts (scientists, academics)</td></tr>
+      <tr><td><strong>Paternalistic</strong></td><td>Leader treats employees like a parent cares for children. Benevolent but controlling. Decisions for their "good."</td><td>Traditional organisations, family businesses</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 5</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">In Blake &amp; Mouton's Managerial Grid, which position (9,9) is called?</p><p class="q-ans"><strong>Answer:</strong> Team Management – the most effective style with high concern for both production and people.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which leadership theory suggests that leadership effectiveness depends on follower maturity?</p><p class="q-ans"><strong>Answer:</strong> Hersey &amp; Blanchard's Situational Leadership Theory (SLT).</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Differentiate between autocratic and democratic leadership styles with examples.</p><p class="q-ans">Autocratic: one-way, centralised, fast decisions, good in crisis (army general). Democratic: two-way, participative, higher morale, good for creative teams (R&D team leader).</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Trait theory of leadership believes that leaders are:</p><p class="q-ans"><strong>Answer:</strong> Born (not made). Possession of certain innate traits makes someone a leader.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 6: COMMUNICATION -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="sec-title">Communication <span class="badge">Unit 6</span></div>
+  <div class="sec-desc">Types of communication and barriers are the most exam-relevant sub-topics here.</div>
+ 
+  <h3>6.1 What is Communication?</h3>
+  <p>Communication is the <strong>process of exchanging information, ideas, thoughts, feelings, and emotions</strong> through speech, signals, writing, or behaviour between two or more persons. It is the lifeblood of an organisation.</p>
+  <p><em>"Communication is the transfer of information from a sender to a receiver with the information being understood by the receiver." – Koontz and O'Donnell</em></p>
+ 
+  <h4>Process of Communication:</h4>
+  <div class="tag-row">
+    <span class="tag-pill">Sender (Source)</span>
+    <span class="tag-pill">Encoding</span>
+    <span class="tag-pill">Message</span>
+    <span class="tag-pill">Channel / Medium</span>
+    <span class="tag-pill">Decoding</span>
+    <span class="tag-pill">Receiver</span>
+    <span class="tag-pill">Feedback</span>
+    <span class="tag-pill">Noise</span>
+  </div>
+ 
+  <h4>Importance of Communication:</h4>
+  <ul>
+    <li>Facilitates planning and decision-making</li>
+    <li>Coordination between departments</li>
+    <li>Helps in leadership and motivation</li>
+    <li>Morale building and team spirit</li>
+    <li>Ensures smooth organisational functioning</li>
+    <li>Helps in controlling (feedback mechanism)</li>
+  </ul>
+ 
+  <h3>6.2 Types of Communication</h3>
+ 
+  <h4>A. Based on Organisational Structure:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Formal Communication</strong></td><td>Follows official hierarchical structure. Defined channels. Written or verbal.</td><td>Official memos, reports, formal meetings</td></tr>
+      <tr><td><strong>Informal Communication (Grapevine)</strong></td><td>Spontaneous, unofficial. Based on personal relationships. Fast but unreliable.</td><td>Cafeteria gossip, water-cooler conversations</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>B. Based on Direction (in Formal Communication):</h4>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Downward Communication</h4>
+      <p>From higher level to lower level. Orders, instructions, policies, feedback. E.g. Manager to subordinate.</p>
+    </div>
+    <div class="card navy">
+      <h4>Upward Communication</h4>
+      <p>From lower to higher level. Reports, suggestions, grievances, feedback. E.g. Employee to manager.</p>
+    </div>
+    <div class="card green">
+      <h4>Horizontal / Lateral</h4>
+      <p>Between employees of the same level in different departments. Coordination, information sharing.</p>
+    </div>
+    <div class="card info">
+      <h4>Diagonal Communication</h4>
+      <p>Between employees of different levels and different departments. Cuts across chains and levels.</p>
+    </div>
+  </div>
+ 
+  <h4>C. Based on Method:</h4>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Verbal Communication</h4>
+      <p><strong>Oral:</strong> Meetings, calls, interviews, lectures.<br><strong>Written:</strong> Letters, emails, memos, circulars.</p>
+    </div>
+    <div class="card navy">
+      <h4>Non-Verbal Communication</h4>
+      <p>Body language, gestures, facial expressions, posture, eye contact, appearance, silence.</p>
+    </div>
+  </div>
+ 
+  <h4>Grapevine (Informal Communication) Patterns:</h4>
+  <ul>
+    <li><strong>Single Strand:</strong> A tells B, B tells C (chain)</li>
+    <li><strong>Gossip:</strong> One person tells everyone</li>
+    <li><strong>Probability:</strong> Randomly passes to any person</li>
+    <li><strong>Cluster:</strong> Most common – tells selected people who tell others</li>
+  </ul>
+ 
+  <h3>6.3 Barriers to Communication</h3>
+ 
+  <div class="theory-box">
+    <div class="theory-head">1. Semantic Barriers</div>
+    <div class="theory-body">
+      <p>Arise due to faulty use of language, symbols, or words.</p>
+      <ul>
+        <li><strong>Badly expressed message</strong> – Vague, incomplete, or poorly worded message</li>
+        <li><strong>Symbols with different meanings</strong> – "Bank" (river bank vs financial bank)</li>
+        <li><strong>Faulty translation</strong> – Inaccurate interpretation from one language to another</li>
+        <li><strong>Unclarified assumptions</strong> – Sender assumes receiver knows background</li>
+        <li><strong>Technical jargon</strong> – Specialist terms not understood by non-specialists</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">2. Psychological Barriers</div>
+    <div class="theory-body">
+      <ul>
+        <li><strong>Premature evaluation</strong> – Judging message before fully hearing it</li>
+        <li><strong>Lack of attention</strong> – Distracted mind; not listening properly</li>
+        <li><strong>Loss by transmission and poor retention</strong> – Information lost/distorted as it passes through many levels</li>
+        <li><strong>Distrust</strong> – If sender-receiver relationship is poor, message not trusted</li>
+        <li><strong>Emotions</strong> – Anger, fear, anxiety distort message interpretation</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">3. Organisational Barriers</div>
+    <div class="theory-body">
+      <ul>
+        <li><strong>Organisational policy</strong> – If policy restricts free flow of information</li>
+        <li><strong>Rules and regulations</strong> – Rigid channels limit communication</li>
+        <li><strong>Status difference</strong> – Juniors hesitate to approach seniors; information filtered</li>
+        <li><strong>Complexity of structure</strong> – Too many levels means information gets distorted</li>
+        <li><strong>Lack of adequate facilities</strong> – Insufficient communication infrastructure</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">4. Personal Barriers</div>
+    <div class="theory-body">
+      <ul>
+        <li><strong>Fear of challenge to authority</strong> – Superiors suppress information that could threaten their power</li>
+        <li><strong>Lack of confidence in subordinates</strong> – Not sharing information with subordinates</li>
+        <li><strong>Unwillingness to communicate</strong> – Not wanting to pass information upward</li>
+        <li><strong>Lack of initiative</strong> – Not putting extra effort into communicating</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 6</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Grapevine is associated with which type of communication?</p><p class="q-ans"><strong>Answer:</strong> Informal communication. It is the unofficial network of communication in an organisation.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which barrier arises due to use of technical jargon that the receiver does not understand?</p><p class="q-ans"><strong>Answer:</strong> Semantic barrier.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Ramesh always makes up his mind about what the speaker is going to say even before the message is complete. What type of barrier is this?</p><p class="q-ans">Psychological barrier – specifically "Premature evaluation." Ramesh judges the message before fully hearing/understanding it.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">Distinguish between formal and informal communication.</p><p class="q-ans">Formal: official, hierarchical, reliable, slower. Informal (grapevine): unofficial, personal relationships, faster but unreliable, complements formal communication.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Communication between employees at the same level in different departments is called:</p><p class="q-ans"><strong>Answer:</strong> Horizontal or Lateral communication.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 7: FINANCIAL MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="sec-title">Financial Management <span class="badge">Unit 7</span></div>
+  <div class="sec-desc">Sources of funds, capital structure decisions, and financial markets are the key areas to study for NEST.</div>
+ 
+  <h3>7.1 What is Financial Management?</h3>
+  <p>Financial management is concerned with <strong>optimal procurement</strong> of funds and their <strong>effective utilisation</strong> to maximise the wealth of shareholders (or achieve firm's financial objectives).</p>
+  <p>Financial Management involves: <strong>Investment Decision (Where to invest?)</strong> + <strong>Financing Decision (How to raise funds?)</strong> + <strong>Dividend Decision (What to return to shareholders?)</strong></p>
+ 
+  <h4>Financial Planning:</h4>
+  <p>Process of estimating the fund requirements of a business and specifying the sources of funds. Ensures that neither excess nor deficit funds are available.</p>
+ 
+  <h3>7.2 Capital Structure</h3>
+  <p>Capital structure refers to the <strong>mix of debt and equity</strong> used to finance a business. It is the proportion of long-term debt and equity capital.</p>
+ 
+  <div class="box warn"><div class="box-title">Key Concept – Financial Leverage / Trading on Equity</div><p>Using debt (borrowed funds) to earn more than the cost of debt, thereby increasing return on equity. Works positively when ROI > interest rate. E.g. Borrowing at 10% to invest in projects earning 15% return.</p></div>
+ 
+  <h4>Factors Affecting Capital Structure:</h4>
+  <ul>
+    <li><strong>Cash flow position</strong> – Better cash flow = can service more debt</li>
+    <li><strong>Interest coverage ratio</strong> – Higher ratio = can afford more debt</li>
+    <li><strong>Debt service coverage ratio</strong></li>
+    <li><strong>Return on investment</strong> – If ROI > interest rate, debt is beneficial</li>
+    <li><strong>Cost of debt</strong> – Cheaper debt = more debt preferred</li>
+    <li><strong>Tax rate</strong> – Interest is tax-deductible, making debt cheaper</li>
+    <li><strong>Control</strong> – If ownership dilution is concern, debt preferred over equity</li>
+    <li><strong>Regulatory framework</strong> – SEBI and RBI norms</li>
+    <li><strong>Stock market conditions</strong> – Bull market favours equity issue</li>
+    <li><strong>Nature and size of firm, capital market conditions</strong></li>
+  </ul>
+ 
+  <h3>7.3 Sources of Funds</h3>
+ 
+  <h4>A. Based on Ownership:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Owner's Funds (Equity)</div>
+      <div class="col-body"><ul>
+        <li>Equity share capital</li>
+        <li>Preference share capital</li>
+        <li>Retained earnings (Reserves &amp; Surplus)</li>
+        <li>No obligation to pay</li>
+        <li>Permanent capital</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Borrowed Funds (Debt)</div>
+      <div class="col-body"><ul>
+        <li>Debentures / Bonds</li>
+        <li>Loans from banks/financial institutions</li>
+        <li>Fixed deposits from public</li>
+        <li>Obligatory payment (interest)</li>
+        <li>Tax advantage on interest</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h4>B. Based on Period:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Type</th><th>Duration</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Long-term</strong></td><td>More than 5 years</td><td>Equity shares, debentures, long-term bank loans</td></tr>
+      <tr><td><strong>Medium-term</strong></td><td>1–5 years</td><td>Term loans, preference shares, debentures (medium)</td></tr>
+      <tr><td><strong>Short-term</strong></td><td>Less than 1 year</td><td>Trade credit, commercial paper, bank overdraft, factoring</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>Key Sources Explained:</h4>
+  <div class="card-grid">
+    <div class="card"><h4>Equity Shares</h4><p>Permanent capital. No fixed dividend. Voting rights. Residual claimants. High risk, high return.</p></div>
+    <div class="card"><h4>Preference Shares</h4><p>Fixed dividend, paid before equity. No voting rights (usually). Priority in liquidation over equity.</p></div>
+    <div class="card navy"><h4>Debentures / Bonds</h4><p>Loan instruments. Fixed interest (tax-deductible). No voting rights. Can be convertible or non-convertible.</p></div>
+    <div class="card green"><h4>Retained Earnings</h4><p>Ploughing back profits. No flotation cost. No obligation to return. "Self-financing" – most preferred by companies.</p></div>
+    <div class="card info"><h4>Commercial Paper</h4><p>Short-term, unsecured promissory note by creditworthy firms. Cheaper than bank loans.</p></div>
+    <div class="card"><h4>Trade Credit</h4><p>Credit extended by suppliers. No explicit interest but may include implicit cost. Most common short-term source.</p></div>
+    <div class="card red"><h4>Factoring</h4><p>Selling receivables (debtors) to a factor at discount. Immediate cash, but at a cost.</p></div>
+    <div class="card"><h4>Lease Financing</h4><p>Using asset without owning it. Conserves capital. Operating lease (short) vs Finance lease (long).</p></div>
+  </div>
+ 
+  <h3>7.4 Financial Markets</h3>
+  <p>Financial markets are markets where <strong>financial assets (securities) are created and exchanged</strong>. They channel savings into investment, provide liquidity, and help in price discovery.</p>
+ 
+  <h4>Types of Financial Markets:</h4>
+  <div class="compare">
+    <div class="compare-col">
+      <div class="col-head">Money Market</div>
+      <div class="col-body"><ul>
+        <li>Short-term funds (less than 1 year)</li>
+        <li>Instruments: Treasury Bills, Commercial Paper, Call Money, Certificate of Deposit, Commercial Bills</li>
+        <li>Participants: RBI, banks, NBFCs, large corporates</li>
+        <li>Primary regulator: RBI</li>
+        <li>No physical location – over telephone/online</li>
+      </ul></div>
+    </div>
+    <div class="compare-col">
+      <div class="col-head">Capital Market</div>
+      <div class="col-body"><ul>
+        <li>Long-term funds (more than 1 year)</li>
+        <li>Instruments: Equity, Preference Shares, Debentures, Bonds</li>
+        <li>Participants: Companies, investors, FIIs, mutual funds</li>
+        <li>Primary regulator: SEBI</li>
+        <li>Physical (stock exchange) + electronic</li>
+      </ul></div>
+    </div>
+  </div>
+ 
+  <h4>Capital Market – Primary vs Secondary:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Feature</th><th>Primary Market (New Issue Market)</th><th>Secondary Market (Stock Exchange)</th></tr></thead>
+    <tbody>
+      <tr><td>Meaning</td><td>New securities issued for first time</td><td>Existing securities traded between investors</td></tr>
+      <tr><td>Purpose</td><td>Raise fresh capital for companies</td><td>Provides liquidity to investors</td></tr>
+      <tr><td>Price</td><td>Fixed by company (IPO price)</td><td>Determined by demand and supply</td></tr>
+      <tr><td>Participants</td><td>Company → investors directly</td><td>Investor ↔ investor via brokers</td></tr>
+      <tr><td>Examples</td><td>IPO, FPO, Rights Issue, Private Placement</td><td>BSE, NSE, regional stock exchanges</td></tr>
+      <tr><td>Contribution</td><td>Contributes to capital formation</td><td>No direct capital formation for companies</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>Functions of Stock Exchange:</h4>
+  <ul>
+    <li>Provides liquidity and marketability to securities</li>
+    <li>Fair price determination through demand-supply</li>
+    <li>Mobilisation of savings into productive investments</li>
+    <li>Safety of transaction (regulated, transparent)</li>
+    <li>Indicator of economic health / barometer of economy</li>
+    <li>Facilitates speculation (within limits)</li>
+  </ul>
+ 
+  <div class="box info"><div class="box-title">SEBI (Securities and Exchange Board of India)</div><p>Set up in 1988, statutory body since 1992. Regulates capital markets. Functions: Protective (investor protection, fair trade), Developmental (educating investors, research), Regulatory (regulating stock exchanges, brokers, companies).</p></div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 7</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which market deals with short-term funds (less than 1 year)?</p><p class="q-ans"><strong>Answer:</strong> Money Market. The Capital Market deals with long-term funds.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">SEBI was given statutory powers in which year?</p><p class="q-ans"><strong>Answer:</strong> 1992 (set up in 1988, but got statutory status under the SEBI Act, 1992).</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Distinguish between primary market and secondary market.</p><p class="q-ans">Refer to the comparison table above. Key points: Primary = new issues (IPO), funds go to company, fixed price. Secondary = existing securities traded between investors, price by demand-supply, BSE/NSE.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">What is Trading on Equity?</p><p class="q-ans">Using borrowed funds (debt) to earn more than the cost of debt to increase ROE. Favourable when ROI > interest rate. E.g. Borrow ₹10 lakh at 10% interest → invest in project earning 18% → extra 8% profit per lakh = increased return on equity.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which of the following is a money market instrument? (a) Equity shares (b) Debentures (c) Treasury Bills (d) Bonds</p><p class="q-ans"><strong>Answer:</strong> (c) Treasury Bills – short-term government securities.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 8: MARKETING MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s8">
+  <div class="sec-title">Marketing Management <span class="badge">Unit 8</span></div>
+  <div class="sec-desc">4 P's of Marketing, consumer behaviour, advertising, and types of goods are highly MCQ-tested topics.</div>
+ 
+  <h3>8.1 What is Marketing?</h3>
+  <p>Marketing is the <strong>process of identifying, anticipating, and satisfying customer needs profitably</strong>. It encompasses all activities from understanding consumer needs to delivering the product and ensuring post-sale satisfaction.</p>
+  <p><em>"Marketing is the process of planning and executing the conception, pricing, promotion and distribution of ideas, goods, and services to create exchanges that satisfy individual and organisational objectives." – AMA (American Marketing Association)</em></p>
+ 
+  <h4>Marketing vs Selling:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Basis</th><th>Marketing</th><th>Selling</th></tr></thead>
+    <tbody>
+      <tr><td>Focus</td><td>Customer needs and satisfaction</td><td>Product and transferring it to buyer</td></tr>
+      <tr><td>Approach</td><td>Pull strategy (attract customers)</td><td>Push strategy (push product to market)</td></tr>
+      <tr><td>Scope</td><td>Broader – entire value chain</td><td>Narrow – after production</td></tr>
+      <tr><td>Time horizon</td><td>Long-term (relationship building)</td><td>Short-term (immediate sale)</td></tr>
+      <tr><td>Start &amp; End</td><td>Starts before production, continues after sale</td><td>Starts after production, ends at sale</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h3>8.2 Types of Goods</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Type</th><th>Description</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Consumer Goods</strong></td><td>For final personal consumption</td><td>Food, clothes, mobile phones</td></tr>
+      <tr><td><strong>Industrial Goods</strong></td><td>Used in producing other goods</td><td>Machinery, raw materials</td></tr>
+      <tr><td><strong>Convenience Goods</strong></td><td>Frequent purchase, low involvement, low price</td><td>Bread, newspaper, toothpaste</td></tr>
+      <tr><td><strong>Shopping Goods</strong></td><td>Compare before buying, moderate price</td><td>Clothing, appliances, furniture</td></tr>
+      <tr><td><strong>Speciality Goods</strong></td><td>Unique, high involvement, high price, brand-loyal</td><td>Luxury cars, designer watches</td></tr>
+      <tr><td><strong>Unsought Goods</strong></td><td>Consumers don't know about or don't think of buying</td><td>Life insurance, encyclopedias</td></tr>
+      <tr><td><strong>Perishable Goods</strong></td><td>Lose value quickly</td><td>Vegetables, flowers, fresh milk</td></tr>
+      <tr><td><strong>Durable Goods</strong></td><td>Used over long periods</td><td>Refrigerator, TV, car</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h3>8.3 Consumer Purchase Behaviour</h3>
+  <p>Consumer behaviour refers to the <strong>buying decision process</strong> of consumers – how they choose, buy, use, and dispose of products.</p>
+ 
+  <h4>Steps in Consumer Buying Decision Process:</h4>
+  <div class="steps">
+    <div class="step"><div class="step-content"><h4>Need Recognition</h4><p>Consumer recognises a need/problem. Triggered by internal (hunger) or external (ad) stimuli.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Information Search</h4><p>Seeking information from personal (family), commercial (ads), public (media), experiential sources.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Evaluation of Alternatives</h4><p>Comparing competing brands/products on key attributes.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Purchase Decision</h4><p>Selecting brand, deciding where, when, and how much to buy.</p></div></div>
+    <div class="step"><div class="step-content"><h4>Post-purchase Behaviour</h4><p>Satisfaction or dissatisfaction, cognitive dissonance (buyer's remorse).</p></div></div>
+  </div>
+ 
+  <h4>Factors Affecting Consumer Behaviour:</h4>
+  <div class="card-grid">
+    <div class="card"><h4>Cultural Factors</h4><p>Culture, sub-culture, social class. Most fundamental determinant.</p></div>
+    <div class="card"><h4>Social Factors</h4><p>Reference groups, family, social roles and status, opinion leaders.</p></div>
+    <div class="card navy"><h4>Personal Factors</h4><p>Age, occupation, income, lifestyle, personality.</p></div>
+    <div class="card green"><h4>Psychological Factors</h4><p>Motivation, perception, learning, beliefs and attitudes.</p></div>
+  </div>
+ 
+  <h3>8.4 The 4 Ps of Marketing (Marketing Mix)</h3>
+  <div class="box info"><div class="box-title">Marketing Mix Definition</div><p>Marketing mix is the set of <strong>controllable, tactical marketing tools</strong> that a firm blends to produce the response it wants in the target market. The 4 Ps: Product, Price, Place (Distribution), Promotion.</p></div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">1. Product</div>
+    <div class="theory-body">
+      <p>Anything that can be offered to satisfy a need or want. Can be physical, service, or idea.</p>
+      <ul>
+        <li><strong>Product Levels:</strong> Core (basic benefit), Actual (physical product – quality, features, design, brand, packaging), Augmented (after-sale service, warranty, delivery)</li>
+        <li><strong>Product Mix:</strong> Width (no. of lines), Length (total items), Depth (variants per line), Consistency</li>
+        <li><strong>Product Life Cycle (PLC):</strong> Introduction → Growth → Maturity → Decline</li>
+        <li><strong>Branding:</strong> Name, term, sign, symbol to identify and differentiate. Brand equity = added value</li>
+        <li><strong>Packaging:</strong> Protective + promotional function. Primary, secondary, transport packaging</li>
+        <li><strong>Labelling:</strong> Tag attached to product with info (grade, ingredients, instructions)</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">2. Price</div>
+    <div class="theory-body">
+      <p>The amount of money charged for a product or service. Only element of marketing mix that generates revenue (others are costs).</p>
+      <h4>Pricing Methods:</h4>
+      <ul>
+        <li><strong>Cost-based pricing:</strong> Add markup to cost. Simple, ensures profit.</li>
+        <li><strong>Competition-based pricing:</strong> Price based on competitors' prices. Going-rate, sealed bid.</li>
+        <li><strong>Demand-based / Value-based pricing:</strong> Based on consumer's perceived value.</li>
+      </ul>
+      <h4>Pricing Strategies:</h4>
+      <ul>
+        <li><strong>Penetration Pricing:</strong> Low price to enter market and gain share quickly</li>
+        <li><strong>Skimming Pricing:</strong> High initial price for new innovative products</li>
+        <li><strong>Psychological Pricing:</strong> ₹999 instead of ₹1000</li>
+        <li><strong>Discount Pricing, Premium Pricing, Product-line pricing</strong></li>
+      </ul>
+      <h4>Factors Affecting Price:</h4>
+      <ul>
+        <li>Cost of production and distribution</li>
+        <li>Demand level and price elasticity</li>
+        <li>Competition in market</li>
+        <li>Government regulations (DPCO for medicines)</li>
+        <li>Marketing objectives (market share, profit, image)</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">3. Place (Distribution)</div>
+    <div class="theory-body">
+      <p>Making the product available at the right place, at the right time, in the right quantity.</p>
+      <h4>Channels of Distribution:</h4>
+      <ul>
+        <li><strong>Zero level:</strong> Producer → Consumer (Direct selling, e-commerce, mail order)</li>
+        <li><strong>One level:</strong> Producer → Retailer → Consumer</li>
+        <li><strong>Two level:</strong> Producer → Wholesaler → Retailer → Consumer (Most common for FMCG)</li>
+        <li><strong>Three level:</strong> Producer → Agent → Wholesaler → Retailer → Consumer</li>
+      </ul>
+      <h4>Factors Affecting Choice of Channel:</h4>
+      <ul>
+        <li>Nature of product (perishability, standardisation)</li>
+        <li>Nature of market (geographic size, number of buyers)</li>
+        <li>Company resources and control desired</li>
+        <li>Competition factors</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="theory-box">
+    <div class="theory-head">4. Promotion (Marketing Communication)</div>
+    <div class="theory-body">
+      <p>All activities undertaken to communicate the product's merits to target customers and persuade them to buy.</p>
+      <h4>Promotional Mix (IMC – Integrated Marketing Communication):</h4>
+      <ul>
+        <li><strong>Advertising</strong> – Paid, non-personal, mass communication</li>
+        <li><strong>Personal Selling</strong> – Face-to-face persuasion by sales force</li>
+        <li><strong>Sales Promotion</strong> – Short-term incentives (coupons, contests, discounts, free samples)</li>
+        <li><strong>Public Relations (PR)</strong> – Building positive brand image through unpaid publicity</li>
+        <li><strong>Direct Marketing</strong> – Mail, email, telemarketing, online marketing</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <h3>8.5 Advertising</h3>
+  <p>Advertising is any <strong>paid form of non-personal presentation and promotion</strong> of ideas, goods, or services by an identified sponsor.</p>
+ 
+  <h4>Features of Advertising:</h4>
+  <ul>
+    <li>Paid form of communication</li>
+    <li>Non-personal (no face-to-face)</li>
+    <li>Identified sponsor (advertiser known)</li>
+    <li>Persuasive in nature</li>
+    <li>Reaches mass audience</li>
+  </ul>
+ 
+  <h4>Types of Advertising:</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Basis</th><th>Types</th></tr></thead>
+    <tbody>
+      <tr><td>Message</td><td>Product advertising, Institutional/Corporate advertising</td></tr>
+      <tr><td>Stage of PLC</td><td>Informative (introduction), Persuasive (growth), Reminder (maturity)</td></tr>
+      <tr><td>Media</td><td>TV, radio, print (newspapers, magazines), outdoor, digital/online</td></tr>
+      <tr><td>Audience</td><td>Consumer, Industrial, Trade, Professional advertising</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>Objections to Advertising (Demerits):</h4>
+  <ul>
+    <li>Adds to cost → passed on to consumers</li>
+    <li>Misleads consumers with false/exaggerated claims</li>
+    <li>Promotes materialism, undesirable values</li>
+    <li>Harmful to children (violence, unhealthy food ads)</li>
+    <li>Creates monopoly by creating strong brand loyalty</li>
+  </ul>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 8</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">The 4 Ps of marketing are:</p><p class="q-ans"><strong>Answer:</strong> Product, Price, Place, Promotion. (Coined by E. Jerome McCarthy). Some add 3 more Ps for services: People, Process, Physical Evidence.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which pricing strategy is suitable for a new innovative luxury product?</p><p class="q-ans"><strong>Answer:</strong> Skimming Pricing – high initial price to recover R&amp;D cost and capitalise on early adopters willing to pay a premium.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Distinguish between product and production concepts of marketing.</p><p class="q-ans">Production concept: consumers prefer widely available, low-cost products. Product concept: consumers prefer best quality/features. Marketing concept (modern): satisfy customer needs better than competitors.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">What is cognitive dissonance?</p><p class="q-ans">Post-purchase psychological discomfort or regret felt by buyer – "Did I make the right choice?" Marketers reduce it through good after-sales service, reassuring communications, and quality guarantees.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which channel is: Producer → Wholesaler → Retailer → Consumer?</p><p class="q-ans"><strong>Answer:</strong> Two-level channel. Most common for FMCG (fast-moving consumer goods) products.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Goods that consumers don't search for are called:</p><p class="q-ans"><strong>Answer:</strong> Unsought goods (e.g. life insurance, fire extinguisher). Require aggressive personal selling and advertising.</p></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- UNIT 9: CONSUMER PROTECTION -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="s9">
+  <div class="sec-title">Consumer Protection <span class="badge">Unit 9</span></div>
+  <div class="sec-desc">Consumer Protection Act 2019, rights of consumers, redressal forums, and importance of consumer protection are key exam areas.</div>
+ 
+  <h3>9.1 What is Consumer Protection?</h3>
+  <p>Consumer protection refers to measures adopted to <strong>protect consumers from exploitation, unfair trade practices, and unscrupulous sellers</strong>. It ensures that consumers receive what they pay for and their rights are upheld.</p>
+ 
+  <h4>Who is a Consumer?</h4>
+  <p>Any person who buys goods or services for <strong>personal use or earning livelihood</strong> (not for commercial resale). Under Consumer Protection Act 2019, also includes persons who purchase online.</p>
+ 
+  <h3>9.2 Importance of Consumer Protection</h3>
+ 
+  <h4>Importance for Consumers:</h4>
+  <ul>
+    <li>Consumers are <strong>vulnerable to exploitation</strong> – unequal bargaining power vs large corporations</li>
+    <li>Lack of information about quality, price, safety</li>
+    <li>Protection against defective goods, adulteration, short weights</li>
+    <li>Exploitation by middlemen, black marketing, hoarding</li>
+    <li>Illiteracy and ignorance of rights</li>
+  </ul>
+ 
+  <h4>Importance for Business:</h4>
+  <ul>
+    <li>Long-term business interest requires consumer satisfaction and trust</li>
+    <li>Builds brand reputation and loyalty</li>
+    <li>Moral and social responsibility of business</li>
+    <li>Legal obligation under law</li>
+    <li>Ensures business sustainability</li>
+  </ul>
+ 
+  <h3>9.3 Rights of Consumers</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Right to Safety</h4><p>Protection against products/services hazardous to health and life. E.g. ISI mark, safety standards.</p></div>
+    <div class="card"><h4>Right to Information</h4><p>Right to be informed about quality, quantity, ingredients, price, hazards. MRP, expiry date, ingredients on labels.</p></div>
+    <div class="card navy"><h4>Right to Choose</h4><p>Access to variety of goods at competitive prices. No tied selling or monopolistic practices.</p></div>
+    <div class="card green"><h4>Right to be Heard</h4><p>Consumer's interests will receive due consideration. Right to complain and have grievances addressed.</p></div>
+    <div class="card info"><h4>Right to Seek Redressal</h4><p>Right to get compensation for unfair trade practices or defective goods. Consumer courts ensure this.</p></div>
+    <div class="card red"><h4>Right to Consumer Education</h4><p>Right to knowledge about consumer rights. NCERT books, consumer awareness campaigns.</p></div>
+  </div>
+ 
+  <h3>9.4 Responsibilities of Consumers</h3>
+  <ul>
+    <li>Be aware and enquire about quality and safety of goods</li>
+    <li>Assert yourself and report grievances</li>
+    <li>File complaints against malpractices</li>
+    <li>Insist on cash memo / receipt</li>
+    <li>Buy quality-certified products (ISI, Agmark, Hallmark)</li>
+    <li>Know your rights and use them</li>
+  </ul>
+ 
+  <h3>9.5 Consumer Protection Act 2019 (Updated from 1986)</h3>
+  <div class="box success"><div class="box-title">Important Upgrade</div><p>The Consumer Protection Act 2019 replaced the old Act of 1986. Key additions: E-commerce transactions included, Product liability provisions, Central Consumer Protection Authority (CCPA) established, Mediation as ADR, enhanced penalties.</p></div>
+ 
+  <h4>Consumer Disputes Redressal Agencies (Consumer Courts):</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Forum / Commission</th><th>Jurisdiction (Claim Value)</th><th>Appeal Goes To</th></tr></thead>
+    <tbody>
+      <tr><td><strong>District Consumer Disputes Redressal Commission (DCDRC)</strong></td><td>Claims up to ₹1 Crore</td><td>State Commission</td></tr>
+      <tr><td><strong>State Consumer Disputes Redressal Commission (SCDRC)</strong></td><td>₹1 Crore to ₹10 Crore</td><td>National Commission</td></tr>
+      <tr><td><strong>National Consumer Disputes Redressal Commission (NCDRC)</strong></td><td>Above ₹10 Crore</td><td>Supreme Court</td></tr>
+    </tbody>
+  </table></div>
+ 
+  <h4>Reliefs Available to Consumer from Consumer Court:</h4>
+  <ul>
+    <li>Removal of defect in goods</li>
+    <li>Replacement of goods</li>
+    <li>Refund of price</li>
+    <li>Award of compensation for loss or injury suffered</li>
+    <li>Discontinuation of unfair trade practice / restrictive trade practice</li>
+    <li>Withdrawal of hazardous goods from the market</li>
+    <li>Award of punitive damages</li>
+  </ul>
+ 
+  <h3>9.6 Ways and Means of Consumer Protection</h3>
+ 
+  <h4>A. Business Measures:</h4>
+  <ul>
+    <li>Self-regulation through codes of conduct</li>
+    <li>Ethical business practices and fair pricing</li>
+    <li>Voluntary consumer grievance redressal</li>
+    <li>Quality standards (ISO certification)</li>
+    <li>Honest advertising, no misleading claims</li>
+  </ul>
+ 
+  <h4>B. Government Measures:</h4>
+  <ul>
+    <li>Consumer Protection Act, 2019</li>
+    <li>Essential Commodities Act (controlling hoarding)</li>
+    <li>Prevention of Food Adulteration Act (FSSAI now)</li>
+    <li>Weights and Measures Act</li>
+    <li>Bureau of Indian Standards (BIS) – ISI mark</li>
+    <li>Central Consumer Protection Authority (CCPA) – Can issue product recalls, ban misleading ads</li>
+  </ul>
+ 
+  <h4>C. Consumer Organisations / NGOs:</h4>
+  <ul>
+    <li><strong>Consumer Forums (Lok Adalats)</strong></li>
+    <li><strong>CONSUMER VOICE</strong>, <strong>CERC (Consumer Education and Research Centre)</strong>, <strong>CUTS International</strong></li>
+    <li>Educating consumers about rights through workshops, magazines</li>
+    <li>Filing class action complaints on behalf of large group of consumers</li>
+    <li>Representing consumers in consumer courts</li>
+    <li>Publishing comparative product test results</li>
+  </ul>
+ 
+  <h4>D. Quality Certification Marks:</h4>
+  <div class="card-grid">
+    <div class="card"><h4>ISI Mark</h4><p>Bureau of Indian Standards (BIS). For industrial and household products – electrical goods, machinery, chemicals.</p></div>
+    <div class="card navy"><h4>Agmark</h4><p>Directorate of Marketing &amp; Inspection. For agricultural commodities – spices, cereals, edible oils, etc.</p></div>
+    <div class="card green"><h4>Hallmark</h4><p>BIS certification for gold and silver jewellery. Ensures purity.</p></div>
+    <div class="card info"><h4>FPO Mark</h4><p>Fruit Products Order. For processed fruit and vegetable products.</p></div>
+    <div class="card"><h4>Eco Mark</h4><p>For environmentally friendly products. Green leaf symbol.</p></div>
+    <div class="card red"><h4>Woolmark</h4><p>International Wool Secretariat. For pure wool products.</p></div>
+  </div>
+ 
+  <div class="qa-section">
+    <h3>📝 Exam Questions – Unit 9</h3>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Under Consumer Protection Act 2019, the District Commission handles claims up to:</p><p class="q-ans"><strong>Answer:</strong> ₹1 Crore (1 crore). (Changed from old ₹20 lakh limit in 1986 Act).</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which certification mark is used for agricultural commodities?</p><p class="q-ans"><strong>Answer:</strong> Agmark.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">Enumerate the six rights of consumers given under the Consumer Protection Act.</p><p class="q-ans">1. Right to Safety, 2. Right to Information, 3. Right to Choose, 4. Right to be Heard, 5. Right to Seek Redressal, 6. Right to Consumer Education.</p></div>
+    <div class="q-item"><span class="q-label short">Short</span><p class="q-text">What is the role of consumer organisations in protecting consumers?</p><p class="q-ans">Educate consumers about rights, publish product test results, file complaints on behalf of consumers, represent them in court, lobby for better consumer laws, and conduct awareness campaigns.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">Which body issues the ISI mark in India?</p><p class="q-ans"><strong>Answer:</strong> BIS – Bureau of Indian Standards.</p></div>
+    <div class="q-item"><span class="q-label long">Long</span><p class="q-text">Explain the importance of consumer protection from the point of view of both consumers and business.</p><p class="q-ans">From consumers: vulnerable, lack information, exploitation risk. From business: long-term interest, moral obligation, legal requirement, brand loyalty, business sustainability. Cover both sides with 3–4 points each.</p></div>
+    <div class="q-item"><span class="q-label mcq">MCQ</span><p class="q-text">The Consumer Protection Act 2019 replaced which older act?</p><p class="q-ans"><strong>Answer:</strong> Consumer Protection Act 1986.</p></div>
+    <div class="q-item"><span class="q-label pyq">PYQ Pattern</span><p class="q-text">A consumer buys a refrigerator which develops a defect within 3 months. The company refuses to replace it. What remedies are available and which forum should be approached?</p><p class="q-ans">Approach District Consumer Disputes Redressal Commission (if claim ≤ ₹1 Cr). Consumer can seek: removal of defect, replacement of goods, refund, or compensation. Relief available within 90 days (if testing of goods not required).</p></div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<div style="background:var(--navy); color:rgba(255,255,255,0.5); text-align:center; padding:28px; font-size:13px;">
+  <p style="color:var(--gold-light); font-family:'Playfair Display',serif; font-size:17px; margin-bottom:8px;">LPU NEST Business Studies – Complete Guide</p>
+  <p>All 9 units covered · Theory + MCQ + Short + Long + PYQ Patterns</p>
+  <p style="margin-top:8px; font-size:12px;">Note: PYQ patterns are based on standard Business Studies examination trends. Verify with official LPU NEST materials for the latest paper pattern.</p>
+</div>
+ 
+</main>
+ 
+<script>
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('#sidebar nav a');
+function updateActive() {
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if (top <= 100) current = sec.id;
+  });
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateActive);
+updateActive();
+</script>
+</body>
+</html>
